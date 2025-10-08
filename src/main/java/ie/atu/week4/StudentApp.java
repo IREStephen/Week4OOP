@@ -12,15 +12,30 @@ public class StudentApp {
 
         System.out.print("How many students do you want to enter? ");
         int totalStudents = sc.nextInt();
-        sc.nextLine(); // consume leftover newline
+        sc.nextLine(); // newline
 
         int count = 0;
         while (count < totalStudents) {
             System.out.print("Enter name: ");
             String name = sc.nextLine();
 
-            System.out.print("Enter email: ");
-            String email = sc.nextLine();
+            String email;
+            while (true) {
+                System.out.print("Enter email: ");
+                email = sc.nextLine().trim().toLowerCase(); // normalize for comparison
+                boolean exists = false;
+                for (Student s : studentList) {
+                    if (s.getEmail().toLowerCase().equals(email)) {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (exists) {
+                    System.out.println("This email already exists. Please try using a different email.");
+                } else {
+                    break;
+                }
+            }
 
             System.out.print("Enter course: ");
             String course = sc.nextLine();

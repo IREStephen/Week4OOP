@@ -1,5 +1,5 @@
+//Lab 3 Week 4 Stephen Duffy 08/10/2025
 package ie.atu.week4;
-import ie.atu.week4.Student;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,31 +7,39 @@ import java.util.Scanner;
 
 public class StudentApp {
     public static void main(String[] args) {
-        int count = 0;
         Scanner sc = new Scanner(System.in);
-        List<Student> studentList = new ArrayList<Student>();
-        new Student();
+        List<Student> studentList = new ArrayList<>();
 
-        System.out.println("Please enter the number of students: ");
+        System.out.print("How many students do you want to enter? ");
         int totalStudents = sc.nextInt();
-        sc.nextLine();
+        sc.nextLine(); // consume leftover newline
 
-        while (count < totalStudents)
-        {
-            System.out.println("Please enter your name:" ); //enter name
+        int count = 0;
+        while (count < totalStudents) {
+            System.out.print("Enter name: ");
             String name = sc.nextLine();
-            System.out.println("Please enter your email:" ); //enter email
+
+            System.out.print("Enter email: ");
             String email = sc.nextLine();
-            System.out.println("Please enter your studentId:" ); //enter ID
-            String studentId = sc.nextLine();
+
+            System.out.print("Enter course: ");
+            String course = sc.nextLine();
+
             Student student1 = new Student();
             student1.setName(name);
             student1.setEmail(email);
-            student1.setStudentId(studentId);
+            student1.setCourse(course);
+
             studentList.add(student1);
             count++;
-            //count
         }
 
+        // Print all students
+        System.out.println("\nStudent List:");
+        for (Student s : studentList) {
+            System.out.println(s.toString());
+        }
+
+        sc.close();
     }
 }
